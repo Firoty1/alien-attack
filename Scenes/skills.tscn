@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dcvc78gg34yt"]
 
 [ext_resource type="PackedScene" uid="uid://bynfw545tkfq8" path="res://Scenes/skill_node.tscn" id="1_1n2b8"]
-[ext_resource type="Script" uid="uid://bewdaqa17d06g" path="res://Scenes/skills.gd" id="1_kq8fu"]
+[ext_resource type="Script" uid="uid://bewdaqa17d06g" path="res://Scripts/skills.gd" id="1_kq8fu"]
 [ext_resource type="PackedScene" uid="uid://b8yd2lqbp4j3g" path="res://Scenes/skill_branch.tscn" id="2_5ihe6"]
 
 [node name="skills" type="Control" unique_id=944909823]

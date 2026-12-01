@@ -2,12 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://dqfyf266ojh0n" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cc4k5x3w8i1ss" path="res://Scripts/game.gd" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://cwi61bq4ian8t" path="res://Scenes/ghost.tscn" id="3_wrm1d"]
 
 [sub_resource type="Curve2D" id="Curve2D_ebmjs"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -16, -16, 0, 0, 0, 0, 1168, -16, 0, 0, 0, 0, 1168, 664, 0, 0, 0, 0, -16, 664, 0, 0, 0, 0, -16, -16)
 }
 point_count = 5
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qr4i2"]
+vertices = PackedVector2Array(1261.8828, -80.15625, 1252.1094, 755.90625, -143.27344, 744.09375, -83.67969, -101.84375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-93, -112, 1272, -90, 1262, 766, -154, 754)])
 
 [node name="Game" type="Node2D" unique_id=524337852]
 script = ExtResource("1_qxrlw")
@@ -33,7 +39,16 @@ polygon = PackedVector2Array(1169, -17, 1169, 665, -17, 665, -17, -17, -16, -17,
 
 [node name="WaveTimer" type="Timer" parent="." unique_id=572614973]
 one_shot = true
-autostart = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1683753732]
+navigation_polygon = SubResource("NavigationPolygon_qr4i2")
+
+[node name="Ghost" parent="." unique_id=1124354297 instance=ExtResource("3_wrm1d")]
+position = Vector2(856, 209)
+Player = NodePath("../Player")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=980007225]
+position = Vector2(576, 324)
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="WaveTimer" to="." method="WaveEnd"]

@@ -40,6 +40,9 @@ func SpawnRocket():
 	Asteroid.position = AsteroidPosition
 	Asteroid.rotation = AsteroidDirection
 
+#Remember to give the ghost a reference to the player
+func SpawnGhost():
+	pass
 
 func WaveEnd():
 	Manager.SceneChange("Skill")
