@@ -50,8 +50,11 @@ position = Vector2(576, 324)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=161654831]
 
 [node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=911509927]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 23.0
+offset_top = 19.0
+offset_right = 231.0
+offset_bottom = 83.0
+theme_override_constants/separation = -32
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="WaveTimer" to="." method="WaveEnd"]

@@ -25,8 +25,8 @@ shape = SubResource("RectangleShape2D_e3r4w")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=350766848]
 avoidance_enabled = true
+radius = 32.0
 max_speed = 300.0
-debug_enabled = true
 debug_path_custom_color = Color(0.677426, 0, 0.18665966, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1921350898]

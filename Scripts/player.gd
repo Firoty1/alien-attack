@@ -88,15 +88,17 @@ func ShootBullets(Type,Amount,direction = position.direction_to(get_global_mouse
 			bullets.Shoot()
 
 func HitObstacle(_area):
-	Lives -= 1
-	if Lives == 0:
-		Manager.SceneChange("End")
-	if SkillManager.Explosion:
-		Explosion()
-	$BlinkTimer.start()
-	$InvincibilityTimer.start()
-	Invincible = true
-	print(Lives)
+	if !Invincible:
+		Lives -= 1
+		if Lives == 0:
+			Manager.SceneChange("End")
+		if SkillManager.Explosion:
+			Explosion()
+		get_parent().LoseLife()
+		$BlinkTimer.start()
+		$InvincibilityTimer.start()
+		Invincible = true
+		print(Lives)
 
 
 func _on_invincibility_timer_timeout():
