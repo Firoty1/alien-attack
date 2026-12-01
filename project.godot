@@ -26,8 +26,8 @@ SkillManager="*uid://d3cnkgcxes7qu"
 
 [display]
 
+window/size/resizable=false
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 

@@ -1,13 +1,13 @@
 extends Node2D
 
-var GhostChance = 0
-var AsteroidChance = 90
+var GhostChance = 5
+var AsteroidChance = 85
 var RocketChance = 10
 var Spawns = 1
 const ASTEROID = preload("uid://bu6ktknp000c5")
 const ROCKET = preload("uid://balbrxnhhh2xb")
+const GHOST = preload("uid://cwi61bq4ian8t")
 @onready var Player = $Player
-
 
 func _on_spawn_timer_timeout():
 	var SpawnRNG = RandomNumberGenerator.new()
@@ -20,7 +20,7 @@ func _on_spawn_timer_timeout():
 		elif ChosenSpawn == "Rocket":
 			SpawnRocket()
 		elif ChosenSpawn == "Ghost":
-			pass
+			SpawnGhost()
 
 func SpawnAsteroid():
 	$SpawningArea/SpawnPosition.progress_ratio = randf_range(0,1)
@@ -40,6 +40,14 @@ func SpawnRocket():
 	Asteroid.position = AsteroidPosition
 	Asteroid.rotation = AsteroidDirection
 
+func SpawnGhost():
+	print("ha")
+	$SpawningArea/SpawnPosition.progress_ratio = randf_range(0,1)
+	var GhostPosition = $SpawningArea/SpawnPosition.position
+	var Ghost = GHOST.instantiate()
+	self.add_child(Ghost)
+	Ghost.Player = Player.get_path()
+	Ghost.position = GhostPosition
 
 func WaveEnd():
 	Manager.SceneChange("Skill")
