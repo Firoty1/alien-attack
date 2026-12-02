@@ -51,10 +51,11 @@ func _physics_process(delta):
 	move_and_slide()
 
 func Explosion():
-	print("a")
-	for i in SkillManager.ExplosionBullets:
-		var direction = Vector2.from_angle(2*PI/SkillManager.ExplosionBullets * i)
-		ShootBullets(2, 1, direction)
+	for I in SkillManager.ExplosionRings:
+		for i in 16:
+			var direction = Vector2.from_angle(2*PI/16 * i)
+			ShootBullets(2, 1, direction)
+		await get_tree().create_timer(.25).timeout
 
 func Dash():
 	

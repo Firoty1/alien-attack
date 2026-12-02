@@ -19,7 +19,6 @@ func _ready():
 	tooltip_text = Tooltip1 + str(Level) + "/" + str(MaxLevel) + ": " + str(Stat) + Tooltip2
 
 func CheckUnlock():
-	print("a")
 	var Unlock = true
 	for i in Requirements:
 		i = get_node(i)
@@ -33,7 +32,7 @@ func UnlockNode():
 
 
 func _on_pressed():
-	if get_parent().get_parent().SkillPoints != 0 and Level != MaxLevel:
+	if SkillManager.SkillPoints != 0 and Level != MaxLevel:
 		Pressed.emit()
 		if SkillType == "Stat":
 			SkillManager.StatUpgrade(SkillName)

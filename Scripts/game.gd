@@ -12,11 +12,14 @@ const GHOST = preload("uid://cwi61bq4ian8t")
 
 func _ready():
 	for i in SkillManager.Lives:
-		print("a")
 		$CanvasLayer/Hearts.add_child(HEART.instantiate())
 
 func LoseLife():
 	$CanvasLayer/Hearts.get_child(0).queue_free()
+
+func _physics_process(delta):
+	$CanvasLayer/Timer.text = str(roundi($WaveTimer.time_left))
+	$CanvasLayer/Points.text = str(Manager.Points)
 
 func _on_spawn_timer_timeout():
 	var SpawnRNG = RandomNumberGenerator.new()
