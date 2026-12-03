@@ -1,8 +1,10 @@
 extends Control
 
-var SkillPoints = 1
+
 
 func _ready():
+	SkillManager.SkillPoints += 1
+	$Points.text = "Skill Points Remaining: " + str(SkillManager.SkillPoints)
 	for i in $Nodes.get_children():
 		i.Stat = SkillManager.GetStat(i.SkillName)
 		i.Pressed.connect(SkillUnlocked)
@@ -16,8 +18,8 @@ func _ready():
 
 
 func SkillUnlocked():
-	SkillPoints -= 1
-	$Points.text = "Skill Points Remaining: " + str(SkillPoints)
+	SkillManager.SkillPoints -= 1
+	$Points.text = "Skill Points Remaining: " + str(SkillManager.SkillPoints)
 
 
 func _on_button_pressed():

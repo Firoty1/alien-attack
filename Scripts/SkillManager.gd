@@ -9,10 +9,11 @@ var Bullets = 2
 var Lives = 3
 var PointsMult = 1
 var Explosion = false
-var ExplosionBullets = 0
+var ExplosionRings = 0
 var Dash = false
 var DashCooldown = 10
 var Upgrades = []
+var SkillPoints = 0
 
 func StatUpgrade(Stat):
 	Upgrades.append(Stat)
@@ -36,10 +37,10 @@ func AbilityUnlock(Ability):
 	Upgrades.append(Ability)
 	if Ability == "Explosion":
 		if Explosion:
-			ExplosionBullets += 4
+			ExplosionRings += 1
 		else:
 			Explosion = true
-			ExplosionBullets = 8
+			ExplosionRings = 1
 	elif Ability == "Dash":
 		if Dash:
 			DashCooldown -= 1
@@ -62,6 +63,6 @@ func GetStat(Stat):
 	elif Stat == "PointsMult":
 		return PointsMult
 	elif Stat == "Explosion":
-		return ExplosionBullets
+		return ExplosionRings
 	elif Stat == "Dash":
 		return DashCooldown

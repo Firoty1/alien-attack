@@ -5,7 +5,6 @@ var max_speed
 @export var rotation_speed: float
 #Make TurnOrDirectionalMovement Turn for turn movement and Directional for directional movement
 @export var TurnOrDirectionalMovement: String
-var Lives = 3
 var Invincible = false
 const BULLET = preload("uid://b5wsdkyge037e")
 var canshoot = true
@@ -15,7 +14,6 @@ var CanDash
 
 func _ready():
 	max_speed = SkillManager.Speed
-	Lives = SkillManager.Lives
 	canExplode = SkillManager.Explosion
 	CanDash = SkillManager.Dash
 
@@ -51,10 +49,11 @@ func _physics_process(delta):
 	move_and_slide()
 
 func Explosion():
-	print("a")
-	for i in SkillManager.ExplosionBullets:
-		var direction = Vector2.from_angle(2*PI/SkillManager.ExplosionBullets * i)
-		ShootBullets(2, 1, direction)
+	for I in SkillManager.ExplosionRings:
+		for i in 32:
+			var direction = Vector2.from_angle(2*PI/32 * i)
+			ShootBullets(2, 1, direction)
+		await get_tree().create_timer(.25).timeout
 
 func Dash():
 	
@@ -88,15 +87,17 @@ func ShootBullets(Type,Amount,direction = position.direction_to(get_global_mouse
 			bullets.Shoot()
 
 func HitObstacle(_area):
-	Lives -= 1
-	if Lives == 0:
-		Manager.SceneChange("End")
-	if SkillManager.Explosion:
-		Explosion()
-	$BlinkTimer.start()
-	$InvincibilityTimer.start()
-	Invincible = true
-	print(Lives)
+	if !Invincible:
+		SkillManager.Lives -= 1
+		if SkillManager.Lives == 0:
+			Manager.SceneChange("End")
+		if SkillManager.Explosion:
+			Explosion()
+		get_parent().LoseLife()
+		$BlinkTimer.start()
+		$InvincibilityTimer.start()
+		Invincible = true
+
 
 
 func _on_invincibility_timer_timeout():

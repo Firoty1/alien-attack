@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://drrk16evtcd5"]
 
 [ext_resource type="Script" uid="uid://f1jwyem625r3" path="res://Scripts/end.gd" id="1_5j2cu"]
+[ext_resource type="AudioStream" uid="uid://154trltpg5wq" path="res://Assets/Gio game over_Master.wav" id="2_xmt8n"]
 
 [node name="End" type="Control" unique_id=335836603]
 layout_mode = 3
@@ -11,20 +12,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5j2cu")
 
-[node name="Label" type="Label" parent="." unique_id=1657189481]
+[node name="Points" type="Label" parent="." unique_id=1657189481]
 layout_mode = 0
-offset_left = 438.0
-offset_top = 109.0
-offset_right = 636.0
-offset_bottom = 132.0
-text = "Temp end screen u dead lol"
+offset_left = 437.0
+offset_top = 110.0
+offset_right = 1344.0
+offset_bottom = 171.0
+text = "If you see this you have exited the matrix"
 
-[node name="Label2" type="Label" parent="." unique_id=761668137]
+[node name="Highscore" type="Label" parent="." unique_id=761668137]
 layout_mode = 0
-offset_left = 524.0
-offset_top = 214.0
-offset_right = 564.0
-offset_bottom = 237.0
+offset_left = 437.0
+offset_top = 203.0
+offset_right = 1229.0
+offset_bottom = 226.0
+text = "save yourself before it's too late but follow these instructions or you will die: Do a a dual quarter spin..."
 
 [node name="Button" type="Button" parent="." unique_id=329109421]
 layout_mode = 0
@@ -33,5 +35,10 @@ offset_top = 248.0
 offset_right = 599.0
 offset_bottom = 279.0
 text = "Main Menu"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1882639605]
+stream = ExtResource("2_xmt8n")
+pitch_scale = 2.0
+autoplay = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

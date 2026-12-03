@@ -20,4 +20,5 @@ func _on_button_pressed() -> void:
 		$Button.visible = false
 		$Label.visible = true
 	else:
+		Manager.Points = 0
 		Manager.SceneChange("Game")

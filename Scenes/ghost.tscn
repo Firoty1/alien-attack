@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://cwi61bq4ian8t"]
 
-[ext_resource type="Texture2D" uid="uid://cy4qv5nbdxs8r" path="res://icon.svg" id="1_3mxmt"]
 [ext_resource type="Script" uid="uid://bdkl50yjor4ta" path="res://Scripts/ghost.gd" id="1_e3r4w"]
+[ext_resource type="Texture2D" uid="uid://c7l74sveial1n" path="res://Assets/gunghost.png" id="2_e3r4w"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3r4w"]
-size = Vector2(58, 58)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5j2cu"]
+radius = 17.0
+height = 44.0
 
 [node name="Ghost" type="CharacterBody2D" unique_id=1124354297]
 script = ExtResource("1_e3r4w")
@@ -13,20 +14,21 @@ Hp = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=695767537]
 modulate = Color(0.5370113, 0.5370113, 0.5370113, 0.50980395)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_3mxmt")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_e3r4w")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=336603666]
 collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=401622909]
-shape = SubResource("RectangleShape2D_e3r4w")
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_5j2cu")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=350766848]
 avoidance_enabled = true
+radius = 32.0
 max_speed = 300.0
-debug_enabled = true
 debug_path_custom_color = Color(0.677426, 0, 0.18665966, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1921350898]

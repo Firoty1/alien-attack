@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cuy61wj64gp5b"]
 
 [ext_resource type="Script" uid="uid://0x0eevugsjl8" path="res://Scripts/menu.gd" id="1_1rerr"]
+[ext_resource type="AudioStream" uid="uid://b1urj15cuv8lf" path="res://Assets/Boxer.mp3" id="2_xhh6f"]
 
 [node name="menu" type="Control" unique_id=1507033168]
 layout_mode = 3
@@ -36,6 +37,10 @@ offset_bottom = 264.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 50
 text = "LAUNCH THE SPACESHIP"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="play" unique_id=996812375]
+stream = ExtResource("2_xhh6f")
+autoplay = true
 
 [node name="quit" type="Button" parent="." unique_id=269020]
 layout_mode = 1
