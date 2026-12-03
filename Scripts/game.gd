@@ -9,8 +9,21 @@ const ASTEROID = preload("uid://bu6ktknp000c5")
 const ROCKET = preload("uid://balbrxnhhh2xb")
 const GHOST = preload("uid://cwi61bq4ian8t")
 @onready var Player = $Player
+var Wave 
+
 
 func _ready():
+	Manager.Wave += 1
+	Wave = Manager.Wave
+	AsteroidChance -= 5 * Wave
+	RocketChance += 4*Wave
+	GhostChance += 1*Wave
+	clampi(AsteroidChance,30,85)
+	clampi(RocketChance,10,45)
+	clampi(GhostChance,5,25)
+	if Wave > 11:
+		Spawns = Wave - 10
+		clampi(Spawns,1,5)
 	for i in SkillManager.Lives:
 		$CanvasLayer/Hearts.add_child(HEART.instantiate())
 
