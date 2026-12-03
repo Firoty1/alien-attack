@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bynfw545tkfq8" path="res://Scenes/skill_node.tscn" id="1_1n2b8"]
 [ext_resource type="Script" uid="uid://bewdaqa17d06g" path="res://Scripts/skills.gd" id="1_kq8fu"]
 [ext_resource type="PackedScene" uid="uid://b8yd2lqbp4j3g" path="res://Scenes/skill_branch.tscn" id="2_5ihe6"]
+[ext_resource type="AudioStream" uid="uid://b1urj15cuv8lf" path="res://Assets/Boxer.mp3" id="4_wusxu"]
 
 [node name="skills" type="Control" unique_id=944909823]
 layout_mode = 3
@@ -164,5 +165,9 @@ offset_top = 35.0
 offset_right = 1094.0
 offset_bottom = 66.0
 text = "Next wave"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1381911301]
+stream = ExtResource("4_wusxu")
+autoplay = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -62,3 +62,7 @@ func SpawnGhost():
 
 func WaveEnd():
 	Manager.SceneChange("Skill")
+
+
+func _on_audio_stream_player_finished():
+	$AudioStreamPlayer.play()

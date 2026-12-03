@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dqfyf266ojh0n" path="res://Scenes/player.tscn" id="1_ebmjs"]
 [ext_resource type="Script" uid="uid://cc4k5x3w8i1ss" path="res://Scripts/game.gd" id="1_qxrlw"]
+[ext_resource type="AudioStream" uid="uid://154trltpg5wq" path="res://Assets/Gio game over_Master.wav" id="3_wrm1d"]
 
 [sub_resource type="Curve2D" id="Curve2D_ebmjs"]
 _data = {
@@ -75,5 +76,10 @@ offset_right = 0.5
 offset_bottom = 23.0
 grow_horizontal = 2
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=649946592]
+stream = ExtResource("3_wrm1d")
+autoplay = true
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="WaveTimer" to="." method="WaveEnd"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
