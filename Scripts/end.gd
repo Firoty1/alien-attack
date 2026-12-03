@@ -1,7 +1,10 @@
 extends Control
 
 func _ready():
-	$Label2.text = "Points: " + str(Manager.Points)
+	$Points.text = "Points: " + str(Manager.Points)
+	if Manager.Points > Manager.Highscore:
+		Manager.Highscore = Manager.Points
+	$Highscore.text = "Highscore: " + str(Manager.Highscore)
 	
 
 

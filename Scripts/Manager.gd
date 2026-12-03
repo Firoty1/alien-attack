@@ -9,6 +9,7 @@ var BulletPierce = 1
 var attackspeed = .5
 #Keeps track of if it's the first time playing
 var first = true
+var Highscore = 0
 
 func SceneChange(Scene):
 	if Scene == "Game":

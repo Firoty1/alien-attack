@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5j2cu")
 
-[node name="Label" type="Label" parent="." unique_id=1657189481]
+[node name="Points" type="Label" parent="." unique_id=1657189481]
 layout_mode = 0
 offset_left = 438.0
 offset_top = 109.0
@@ -19,7 +19,7 @@ offset_right = 636.0
 offset_bottom = 132.0
 text = "Temp end screen u dead lol"
 
-[node name="Label2" type="Label" parent="." unique_id=761668137]
+[node name="Highscore" type="Label" parent="." unique_id=761668137]
 layout_mode = 0
 offset_left = 524.0
 offset_top = 214.0
